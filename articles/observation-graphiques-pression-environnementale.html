@@ -42,6 +42,9 @@
     .article ul.faits { list-style: none; margin: 0.3rem 0 1rem; padding: 0; }
     .article ul.faits li { color: #cfc6b6; font-size: 1.02rem; padding-left: 0.95rem; position: relative; margin-bottom: 0.4rem; }
     .article ul.faits li::before { content: ""; width: 0.28rem; height: 0.28rem; background: var(--gold); border-radius: 50%; position: absolute; left: 0; top: 0.62rem; }
+    .article figure { margin: 0.9rem 0 1.15rem; max-width: 500px; }
+    .article figure img { width: 100%; height: auto; display: block; border: 1px solid rgba(212, 175, 55, 0.22); background: #0c0c0c; }
+    .article figcaption { color: #6a6358; font-size: 0.82rem; line-height: 1.45; margin-top: 0.4rem; }
     .article nav.toc { border-top: 1px solid rgba(212, 175, 55, 0.22); border-bottom: 1px solid rgba(212, 175, 55, 0.22); padding: 0.9rem 0; margin: 1.8rem 0 2.4rem; }
     .article nav.toc p { color: #6a6358; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.45rem; }
     .article nav.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0; margin: 0; }
@@ -136,6 +139,11 @@
 
         <h3 id="photonique">Photonique&#8239;: produire moins</h3>
         <p>Dans un serveur, le courant ne sert pas qu’à calculer. Il sert aussi à déplacer les données, entre puces, cartes, commutateurs et baies. Plus le débit monte, plus le signal électrique s’affaiblit sur le trajet et demande de circuits pour le restaurer, et tout cela chauffe. La photonique remplace une partie de ce transport par de la lumière. Elle intervient à deux niveaux, très inégalement mûrs.</p>
+
+        <figure>
+          <img src="../assets/images/silicon-photonics-intel.jpg" width="500" height="374" loading="lazy" alt="Schéma 3D « Silicon Photonics » sur fond de wafer : filtre, laser, modulateur en anneau, fibres optiques en sortie à alignement passif, photodétecteur et circuits CMOS sur la même puce." />
+          <figcaption>Principe du silicium photonique. Le laser produit la lumière, le modulateur en anneau y inscrit les données et un guide d’onde la transporte. Un filtre figure près du laser. Les fibres de sortie sont alignées passivement. Le photodétecteur reconvertit la lumière en signal électrique, à côté des circuits CMOS qui font la logique. C’est le trajet décrit ici, où la lumière remplace le courant sur le transport des données. Schéma&#8239;: Intel (Intel Developer Forum).</figcaption>
+        </figure>
         <ul class="faits">
           <li>Interconnexions, déjà en production chez un constructeur&#8239;: avec la co-packaged optics (CPO), la conversion électrique-optique quitte le module enfichable et passe sur le même boîtier que la puce du commutateur. C’est le principe des commutateurs NVIDIA Spectrum-X Photonics et Quantum-X Photonics. NVIDIA décrit un trajet électrique réduit, avec une perte de signal ramenée de 22&nbsp;dB à 4&nbsp;dB, et la suppression du circuit de retemporisation (DSP).</li>
           <li>Calcul matriciel, encore expérimental&#8239;: un processeur photonique réalise la multiplication matrice-vecteur, cœur des réseaux de neurones, avec de la lumière. En avril 2025, Lightmatter a publié dans <em>Nature</em> un processeur qui exécute des modèles tels que ResNet et BERT avec une précision proche de l’électronique. Le compte rendu d’APS <em>Physics</em> parle d’une précision de 7 à 10 bits.</li>
