@@ -134,6 +134,7 @@
       border: 1px solid rgba(212, 175, 55, 0.22);
       background: #0c0c0c;
     }
+    .article figure.schema { max-width: 500px; }
     .article figcaption {
       color: #6a6358;
       font-size: 0.82rem;
@@ -540,13 +541,29 @@
           <li>Côté ITrium, déjà vu au stand&#8239;: fluide BioLife, PUE proche de 1,01, chaleur réemployée.</li>
           <li>Le couple diamant plus bac reste une hypothèse. Le G8825Z5 n’est pas le matériel de cette hypothèse.</li>
         </ul>
-        <p>(Parenthèse. Évacuer, c’est une réponse&#8239;; ne pas produire, c’en est une autre, ou plutôt produire moins. Le diamant sort la chaleur de la puce, le bac la contient et la réemploie. Une troisième voie en dégage moins&#8239;: la photonique remplace des électrons par de la lumière là où le courant sert à déplacer des données. Elle ne touche pas à la chaleur du calcul lui-même. NVIDIA annonce, pour un port de commutateur à 1,6&nbsp;Tb/s, <a href="https://www.nvidia.com/en-us/networking/products/silicon-photonics/">25&nbsp;W en module enfichable contre 5&nbsp;W en optique co-packagée</a>, un chiffre de constructeur. Et l’<a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA</a> place le réseau à 5&nbsp;% au plus de l’électricité d’un data center&#8239;: le gain compte, mais il reste modeste à l’échelle d’une salle. Le détail et les limites sont dans la <a href="observation-graphiques-pression-environnementale.html#photonique">note sur les graphiques</a>.)</p>
         <div class="retenu">
           <p>Le datacenter reste chez celui qui l’exploite. Je déploie le service au-dessus, pour quelqu’un qui veut la salle en France et le moins de kilowatts possible au refroidissement. Rapprocher une puce qui sort sa chaleur et un bac qui la réemploie est une piste de travail. Le G8825Z5, lui, reste à l’air.</p>
         </div>
         <p class="liens">
           <a href="https://akashsystems.com/technology/">Akash, technologie</a>
           <a href="https://www.prnewswire.com/news-releases/akash-systems-announces-worlds-first-diamond-cooled-ai-servers-with-amd-instinct-mi350x-gpus-and-mitac-computing-302702419.html">Communiqué MiTAC, 3 mars 2026</a>
+        </p>
+
+        <h3 id="photonique">Photonique&#8239;: produire moins</h3>
+        <p class="stand">Troisième voie · le diamant évacue, le bac contient, la lumière en produit moins</p>
+        <figure class="schema">
+          <img src="../assets/images/silicon-photonics-intel.jpg" width="500" height="374" loading="lazy" alt="Schéma 3D « Silicon Photonics » sur fond de wafer&#8239;: filtre, laser, modulateur en anneau, fibres optiques en sortie à alignement passif, photodétecteur et circuits CMOS sur la même puce." />
+          <figcaption>La lumière porte les données du laser au photodétecteur&#8239;: moins de courant sur le transport, donc moins de chaleur, pas zéro. Schéma&#8239;: Intel (Intel Developer Forum).</figcaption>
+        </figure>
+        <p>La photonique agit en amont. Elle remplace des électrons par de la lumière là où le courant sert à déplacer des données, et dégage donc moins de chaleur sur ce transport. Elle ne touche pas à la chaleur du calcul lui-même. Évacuer, c’est une réponse&#8239;; produire moins en est une autre.</p>
+        <ul class="faits">
+          <li>NVIDIA annonce, pour un port de commutateur à 1,6&nbsp;Tb/s, 25&nbsp;W en module enfichable contre 5&nbsp;W en optique co-packagée. C’est un chiffre de constructeur.</li>
+          <li>L’IEA place le réseau à 5&nbsp;% au plus de l’électricité d’un data center&#8239;: le gain compte, mais il reste modeste à l’échelle d’une salle.</li>
+          <li>Le détail et les limites sont dans la <a href="observation-graphiques-pression-environnementale.html#photonique">note sur les graphiques</a>.</li>
+        </ul>
+        <p class="liens">
+          <a href="https://www.nvidia.com/en-us/networking/products/silicon-photonics/">NVIDIA, Silicon Photonics</a>
+          <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA, Energy and AI</a>
         </p>
       </section>
 
