@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Observation sur les graphiques de pression environnementale — Horus AIS</title>
-  <meta name="description" content="Lecture factuelle des graphiques de pression environnementale cumulée présentés dans la note Tech Show Paris 2026. Données IEA, minéraux critiques, eau." />
+  <meta name="description" content="Lecture factuelle des graphiques de pression environnementale cumulée présentés dans la note Tech Show Paris 2026. Données IEA, minéraux critiques, eau, voies de réduction thermique dont la photonique." />
   <meta name="author" content="Ludovic Suy" />
   <link rel="canonical" href="https://horus-ais.com/articles/observation-graphiques-pression-environnementale.html" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
@@ -78,7 +78,7 @@
     <div class="wrap">
       <p class="kicker">Note · Novembre 2026</p>
       <h1>Observation sur les graphiques de pression environnementale</h1>
-      <p class="meta">Ludovic Suy — administrateur d’infrastructures sécurisées</p>
+      <p class="meta">Ludovic Suy — administrateur d’infrastructures sécurisées · Mise à jour le 2 décembre 2026&#8239;: section sur la photonique</p>
 
       <figure>
         <img src="../assets/images/observation-pression-ressources.jpg" alt="Graphiques et ressources, fond sombre doré" />
@@ -91,6 +91,7 @@
         <p>Dans la note</p>
         <ol>
           <li><a href="#donnees">Ce que disent les données réelles</a></li>
+          <li><a href="#thermique">Trois voies pour réduire la pression thermique</a></li>
           <li><a href="#graphiques">Ce qui pose problème dans les graphiques</a></li>
         </ol>
       </nav>
@@ -115,7 +116,65 @@
         <p>Les délais de développement de nouvelles mines (10–18 ans) rendent les bottlenecks réels.</p>
 
         <h3 id="eau">Eau</h3>
-        <p>La consommation directe des data centers peut doubler ou tripler d’ici 2030 selon les technologies de refroidissement. Le stress est surtout local (zones arides). Le refroidissement par immersion (exactement ce que montrait <a href="tech-show-paris-2026.html#totalinux">TotaLinuX</a>) réduit fortement cette pression.</p>
+        <p>La consommation directe des data centers peut doubler ou tripler d’ici 2030 selon les technologies de refroidissement. Le stress est surtout local (zones arides). Le refroidissement par immersion (exactement ce que montrait <a href="tech-show-paris-2026.html#totalinux">TotaLinuX</a>) réduit fortement cette pression. Il n’agit toutefois qu’une fois la chaleur produite&#8239;: deux autres voies, le diamant et la photonique, sont comparées <a href="#thermique">plus bas</a>.</p>
+      </section>
+
+      <section id="thermique">
+        <h2>Trois voies pour réduire la pression thermique</h2>
+        <p>Les sections précédentes passent presque toutes par la chaleur. Plus un data center calcule, plus il dissipe d’électricité en chaleur, que le refroidissement doit évacuer, parfois avec de l’eau. Selon l’IEA, le refroidissement représente environ 7&nbsp;% de l’électricité d’un data center hyperscale efficace, et plus de 30&nbsp;% dans un site d’entreprise moins efficace. Trois voies agissent à des endroits différents de la chaîne. Ce classement est ma grille de lecture, pas une catégorisation de l’IEA.</p>
+        <ul class="faits">
+          <li>Évacuer&#8239;: le diamant, posé sur la puce, sort la chaleur du composant.</li>
+          <li>Contenir&#8239;: l’immersion traite la chaleur en volume, à l’échelle de la salle, et permet de la réemployer.</li>
+          <li>Produire moins&#8239;: la photonique remplace des électrons par de la lumière là où le courant sert à déplacer des données, donc dissipe moins à la source.</li>
+        </ul>
+
+        <h3 id="diamant">Diamant&#8239;: évacuer</h3>
+        <p>Akash Systems pose une couche de diamant sur la puce, en plus de l’air et du liquide. Son communiqué du 3 mars 2026, sur des serveurs AMD Instinct MI350X, annonce jusqu’à 10&nbsp;°C de moins sur le GPU et la mémoire HBM, et jusqu’à 22&nbsp;% de FLOPs par watt en plus autour de 24&nbsp;°C. Ce sont des chiffres du fabricant, pour une configuration donnée. Le diamant déplace la chaleur plus vite&#8239;; il ne réduit pas ce que la puce en produit. Le détail est dans la note <a href="tech-show-paris-2026.html#combo">Tech Show Paris 2026</a>.</p>
+
+        <h3 id="immersion">Immersion&#8239;: contenir</h3>
+        <p>C’est la voie de la section Eau. TotaLinuX annonce un PUE proche de 1,01 pour ITrium et une économie électrique de 60 à 80&nbsp;% selon les pages. Les deux valeurs sont des annonces de l’exploitant. Comme le diamant, l’immersion agit sur une chaleur déjà produite.</p>
+
+        <h3 id="photonique">Photonique&#8239;: produire moins</h3>
+        <p>Dans un serveur, le courant ne sert pas qu’à calculer. Il sert aussi à déplacer les données, entre puces, cartes, commutateurs et baies. Plus le débit monte, plus le signal électrique s’affaiblit sur le trajet et demande de circuits pour le restaurer, et tout cela chauffe. La photonique remplace une partie de ce transport par de la lumière. Elle intervient à deux niveaux, très inégalement mûrs.</p>
+        <ul class="faits">
+          <li>Interconnexions, déjà en production chez un constructeur&#8239;: avec la co-packaged optics (CPO), la conversion électrique-optique quitte le module enfichable et passe sur le même boîtier que la puce du commutateur. C’est le principe des commutateurs NVIDIA Spectrum-X Photonics et Quantum-X Photonics. NVIDIA décrit un trajet électrique réduit, avec une perte de signal ramenée de 22&nbsp;dB à 4&nbsp;dB, et la suppression du circuit de retemporisation (DSP).</li>
+          <li>Calcul matriciel, encore expérimental&#8239;: un processeur photonique réalise la multiplication matrice-vecteur, cœur des réseaux de neurones, avec de la lumière. En avril 2025, Lightmatter a publié dans <em>Nature</em> un processeur qui exécute des modèles tels que ResNet et BERT avec une précision proche de l’électronique. Le compte rendu d’APS <em>Physics</em> parle d’une précision de 7 à 10 bits.</li>
+        </ul>
+        <p>Côté interconnexions, les chiffres existent, mais ils viennent du constructeur et ont bougé. En mars 2025, NVIDIA annonçait jusqu’à 3,5 fois plus d’efficacité énergétique (environ 30&nbsp;W par interface enfichable contre jusqu’à 9&nbsp;W en CPO, selon son blog technique). Sa page produit actuelle annonce 5 fois, soit 25&nbsp;W contre 5&nbsp;W par port Spectrum-X Ethernet Photonics. Je ne connais pas de mesure indépendante.</p>
+
+        <div class="retenu">
+          <p>Calcul illustratif, avec ses hypothèses&#8239;: je prends les chiffres NVIDIA de la page produit, 25&nbsp;W en enfichable et 5&nbsp;W en CPO par port de 1,6&nbsp;Tb/s, un port actif toute l’année (8&#8239;760&nbsp;h), et je laisse de côté le PUE.</p>
+          <ul class="faits">
+            <li>Énergie par bit&#8239;: 25&nbsp;W ÷ 1,6&nbsp;×&nbsp;10¹²&nbsp;bit/s ≈ 15,6&nbsp;pJ/bit en enfichable, et 5&nbsp;W ÷ 1,6&nbsp;×&nbsp;10¹²&nbsp;bit/s ≈ 3,1&nbsp;pJ/bit en CPO.</li>
+            <li>Par port&#8239;: 20&nbsp;W de moins, soit environ 175&nbsp;kWh par an, et 20&nbsp;W de chaleur en moins à évacuer.</li>
+            <li>Pour 10&#8239;000 ports (taille arbitraire)&#8239;: environ 200&nbsp;kW et 1,75&nbsp;GWh par an.</li>
+            <li>Plafond à l’échelle d’un site&#8239;: l’IEA estime que le réseau représente jusqu’à 5&nbsp;% de l’électricité d’un data center. Même si le gain de 80&nbsp;% (5 fois) s’appliquait à tout le réseau, ce qui le surestime puisqu’il ne porte que sur la couche optique, l’économie resterait inférieure ou égale à 4&nbsp;% de l’électricité du site. Appliqué aux 945&nbsp;TWh du scénario de base IEA pour 2030, cela donne au plus 38&nbsp;TWh. C’est un plafond théorique, pas une prévision.</li>
+          </ul>
+          <p>Lecture&#8239;: le gain est réel par port et modeste à l’échelle d’un site. Il pèse parce que chaque watt non consommé est aussi un watt de moins à refroidir. Les sources que j’ai ouvertes ne chiffrent pas l’effet sur l’eau, je ne le chiffre donc pas.</p>
+        </div>
+
+        <h3 id="limites-photonique">Limites</h3>
+        <ul class="faits">
+          <li>Maturité&#8239;: les commutateurs CPO sont présentés par NVIDIA comme en production. Le calcul photonique reste un démonstrateur&#8239;: la puce de Lightmatter, conçue pour 400 billions d’opérations par seconde, en a atteint environ 80 selon son cofondateur cité par APS.</li>
+          <li>Conversion&#8239;: la lumière doit être convertie en signal électrique aux extrémités. Les lasers consomment aussi, et le calcul photonique garde des convertisseurs analogique-numérique et des circuits de contrôle. APS cite le coût énergétique des échanges entre puces parmi les difficultés qui restent. Le « au moins 10 fois plus efficace qu’un GPU » rapporté par APS est un chiffre de la société, que je n’ai pas vu confirmé hors d’elle.</li>
+          <li>Le refroidissement reste nécessaire&#8239;: NVIDIA décrit ses commutateurs CPO comme refroidis par liquide. La photonique réduit la chaleur produite, elle ne supprime pas la voie précédente.</li>
+          <li>Périmètre&#8239;: les serveurs pèsent environ 60&nbsp;% de l’électricité d’un data center selon l’IEA. Les interconnexions CPO concernent le réseau, jusqu’à 5&nbsp;% selon la même source, pas le calcul des GPU.</li>
+          <li>Effet rebond&#8239;: NVIDIA note elle-même que, dans un site plafonné en puissance, les transceivers enfichables peuvent limiter la taille du système, et vise des usines de millions de GPU. Les watts économisés peuvent donc être réemployés en calcul. Aucune source chiffrée ici, je reste qualitatif.</li>
+        </ul>
+
+        <div class="retenu">
+          <p>Les trois voies ne se remplacent pas. Le diamant déplace la chaleur hors du composant, l’immersion la traite en volume, la photonique en réduit la production sur le transport des données. La mieux documentée aujourd’hui est celle des interconnexions, avec des chiffres constructeur et un plafond de gain modeste à l’échelle d’un site. Le calcul photonique est prometteur, mais pas encore une réponse à la pression sur l’électricité, l’eau et le cuivre.</p>
+        </div>
+        <p class="liens">
+          <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA, Energy and AI</a>
+          <a href="https://www.nvidia.com/en-us/networking/products/silicon-photonics/">NVIDIA, Silicon Photonics</a>
+          <a href="https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/">NVIDIA, blog CPO, 18 août 2025</a>
+          <a href="https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories">NVIDIA, annonce du 18 mars 2025</a>
+          <a href="https://www.nature.com/articles/s41586-025-08854-x">Nature, Lightmatter, 9 avril 2025</a>
+          <a href="https://physics.aps.org/articles/v18/84">APS Physics, 21 avril 2025</a>
+          <a href="https://www.prnewswire.com/news-releases/akash-systems-announces-worlds-first-diamond-cooled-ai-servers-with-amd-instinct-mi350x-gpus-and-mitac-computing-302702419.html">Akash, communiqué du 3 mars 2026</a>
+          <a href="https://www.totalinux.fr/itrium/">TotaLinuX, ITrium</a>
+        </p>
       </section>
 
       <section id="graphiques">
